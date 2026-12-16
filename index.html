@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173f38">
+  <title>管理學 CH1＋CH9｜選擇題刷題</title>
+  <style>
+    :root {
+      --ink: #172521;
+      --muted: #66736f;
+      --paper: #f4f5f0;
+      --card: #ffffff;
+      --line: #dfe4de;
+      --green: #176b57;
+      --green-dark: #125244;
+      --green-soft: #e5f3ed;
+      --lime: #dcef9b;
+      --red: #b5443c;
+      --red-soft: #fff0ed;
+      --shadow: 0 16px 45px rgba(25, 52, 44, .08);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; }
+    button:focus-visible { outline: 3px solid #e4a93b; outline-offset: 3px; }
+    .page-shell { width: min(100% - 40px, 920px); margin: 0 auto; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      background: rgba(244, 245, 240, .94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(23, 37, 33, .06);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0;
+      color: var(--ink);
+      background: none;
+      border: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      color: var(--lime);
+      background: var(--green-dark);
+      border-radius: 13px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .brand-copy { display: flex; flex-direction: column; line-height: 1.25; }
+    .brand-copy strong { font-size: 16px; letter-spacing: .03em; }
+    .brand-copy small { margin-top: 4px; color: var(--muted); font-size: 11px; letter-spacing: .12em; }
+    .source-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    main { padding: 34px 0 44px; }
+    .view { display: none; animation: enter .28s ease-out; }
+    .view.active { display: block; }
+    @keyframes enter { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .hero { padding: 24px 0 30px; }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { overflow-wrap: anywhere; }
+    h1 { margin: 0; max-width: 650px; font-size: clamp(34px, 6vw, 54px); line-height: 1.16; letter-spacing: -.035em; }
+    .hero-description { max-width: 570px; margin: 17px 0 0; color: var(--muted); font-size: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 26px; }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      padding: 17px 18px;
+      background: rgba(255, 255, 255, .64);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+    }
+    .stat strong { color: var(--green-dark); font-size: 23px; line-height: 1.2; }
+    .stat span { margin-top: 5px; color: var(--muted); font-size: 13px; }
+    .panel, .question-card, .result-card {
+      background: var(--card);
+      border: 1px solid rgba(23, 37, 33, .07);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .panel { padding: 28px; }
+    .setting + .setting { margin-top: 24px; }
+    .setting-label { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 800; }
+    .segmented { display: flex; flex-wrap: wrap; gap: 9px; }
+    .segment {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 45px;
+      padding: 9px 17px;
+      color: #42514c;
+      background: #f7f8f5;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      cursor: pointer;
+      transition: background .18s, border-color .18s, color .18s;
+    }
+    .segment:hover { border-color: #a5b9b1; }
+    .segment.selected { color: #fff; background: var(--green); border-color: var(--green); }
+    .primary-actions { display: flex; align-items: center; gap: 16px; margin-top: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 50px;
+      padding: 12px 21px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .16s, background .16s, border-color .16s;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: .42; cursor: not-allowed; }
+    .btn-primary { color: #fff; background: var(--green); }
+    .btn-primary:hover:not(:disabled) { background: var(--green-dark); }
+    .btn-secondary { color: var(--ink); background: #fff; border-color: var(--line); }
+    .btn-secondary:hover:not(:disabled) { background: #f6f8f5; border-color: #b9c7c0; }
+    .btn-dark { color: var(--lime); background: var(--green-dark); }
+    .best-note { color: var(--muted); font-size: 13px; }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 17px; }
+    .quiz-top-left { display: flex; align-items: center; gap: 10px; }
+    .chapter-tag {
+      display: inline-flex;
+      padding: 6px 11px;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .question-count { color: var(--muted); font-size: 14px; font-weight: 700; }
+    .text-button {
+      display: inline-flex;
+      padding: 7px 0;
+      color: var(--muted);
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+    .text-button:hover { color: var(--green); }
+    .progress-track { height: 7px; overflow: hidden; background: #dde3dc; border-radius: 999px; }
+    .progress-bar { width: 0; height: 100%; background: var(--green); border-radius: inherit; transition: width .25s ease; }
+    .progress-caption { margin: 7px 0 22px; color: var(--muted); font-size: 12px; text-align: right; }
+    .question-card { padding: clamp(23px, 4.5vw, 40px); }
+    .question-kicker { margin: 0 0 11px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+    .question-text { margin: 0 0 26px; font-size: clamp(19px, 3.1vw, 25px); line-height: 1.55; letter-spacing: -.01em; }
+    .options { display: grid; gap: 12px; }
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      width: 100%;
+      min-height: 58px;
+      padding: 15px 17px;
+      color: var(--ink);
+      background: #fbfcf9;
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .16s, background .16s, transform .16s;
+    }
+    .option:hover:not(:disabled) { background: #f4f8f3; border-color: #94aea2; transform: translateX(2px); }
+    .option:disabled { cursor: default; }
+    .option-letter {
+      display: grid;
+      place-items: center;
+      width: 29px;
+      height: 29px;
+      flex: 0 0 29px;
+      color: var(--green-dark);
+      background: #edf1eb;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .option-text { flex: 1; padding-top: 1px; font-size: 16px; }
+    .option-mark { flex: 0 0 22px; padding-top: 1px; font-size: 20px; font-weight: 900; text-align: center; }
+    .option.is-correct { color: #115441; background: var(--green-soft); border-color: #63a88e; }
+    .option.is-correct .option-letter { color: #fff; background: var(--green); }
+    .option.is-wrong { color: #8f332d; background: var(--red-soft); border-color: #d68b84; }
+    .option.is-wrong .option-letter { color: #fff; background: var(--red); }
+    .feedback { display: none; margin-top: 19px; padding: 15px 17px; border-radius: 14px; }
+    .feedback.show { display: block; }
+    .feedback.success { color: #115441; background: var(--green-soft); }
+    .feedback.error { color: #87362f; background: var(--red-soft); }
+    .feedback strong { display: block; margin-bottom: 2px; }
+    .feedback span { font-size: 14px; }
+    .quiz-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
+    .keyboard-hint { margin: 15px 0 0; color: #84908b; font-size: 12px; text-align: center; }
+    .result-card { padding: clamp(25px, 5vw, 42px); text-align: center; }
+    .score-ring {
+      --score: 0deg;
+      display: grid;
+      place-items: center;
+      width: 156px;
+      height: 156px;
+      margin: 4px auto 22px;
+      background: conic-gradient(var(--green) var(--score), #e3e8e1 0);
+      border-radius: 50%;
+      position: relative;
+    }
+    .score-ring::after { content: ""; position: absolute; inset: 11px; background: #fff; border-radius: 50%; }
+    .score-value { position: relative; z-index: 1; display: flex; flex-direction: column; line-height: 1.15; }
+    .score-value strong { color: var(--green-dark); font-size: 43px; }
+    .score-value span { margin-top: 5px; color: var(--muted); font-size: 13px; }
+    .result-card h2 { margin: 0; font-size: clamp(25px, 4vw, 34px); }
+    .result-summary { margin: 10px 0 0; color: var(--muted); }
+    .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; margin-top: 25px; }
+    .review-section { margin-top: 30px; }
+    .review-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+    .review-heading h3 { margin: 0; font-size: 21px; }
+    .review-heading span { color: var(--muted); font-size: 13px; }
+    .review-list { display: grid; gap: 13px; }
+    .review-item { padding: 21px; background: #fff; border: 1px solid var(--line); border-radius: 17px; }
+    .review-meta { margin-bottom: 8px; color: var(--green); font-size: 12px; font-weight: 800; }
+    .review-question { margin: 0 0 13px; font-weight: 700; }
+    .review-answer { margin: 5px 0 0; font-size: 14px; }
+    .review-answer.wrong { color: var(--red); }
+    .review-answer.correct { color: var(--green-dark); }
+    .empty-review { padding: 24px; color: var(--green-dark); background: var(--green-soft); border-radius: 17px; text-align: center; }
+    .site-footer { padding: 0 0 28px; color: #84908b; font-size: 12px; text-align: center; }
+    @media (max-width: 640px) {
+      .page-shell { width: min(100% - 28px, 920px); }
+      .site-header { padding: 13px 0; }
+      .brand-mark { width: 38px; height: 38px; flex-basis: 38px; }
+      main { padding-top: 20px; }
+      .hero { padding: 15px 0 23px; }
+      .stats { gap: 8px; }
+      .stat { padding: 13px 11px; }
+      .stat strong { font-size: 20px; }
+      .stat span { font-size: 12px; }
+      .panel { padding: 21px 18px; }
+      .segment { flex: 1; padding-inline: 12px; }
+      .primary-actions { align-items: stretch; flex-direction: column; gap: 9px; }
+      .primary-actions .btn { width: 100%; }
+      .best-note { text-align: center; }
+      .question-card { padding: 23px 18px; }
+      .option { padding: 13px; gap: 10px; }
+      .option-text { font-size: 15px; }
+      .quiz-actions .btn { flex: 1; padding-inline: 14px; }
+      .keyboard-hint { display: none; }
+      .result-actions { flex-direction: column; }
+      .result-actions .btn { width: 100%; }
+      .review-heading { align-items: flex-start; flex-direction: column; gap: 2px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <button class="brand" id="brandButton" type="button" aria-label="返回刷題首頁">
+        <span class="brand-mark">M</span>
+        <span class="brand-copy"><strong>管理學刷題</strong><small>CH1 × CH9</small></span>
+      </button>
+      <span class="source-badge">28 題題庫</span>
+    </header>
+
+    <main>
+      <section class="view active" id="homeView" aria-labelledby="homeTitle">
+        <div class="hero">
+          <p class="eyebrow">Management Practice</p>
+          <h1 id="homeTitle">管理學選擇題，<br>簡單刷就對了。</h1>
+          <p class="hero-description">依你提供的 CH1＋CH9 題庫製作。選擇答案立即批改，完成後自動整理錯題。</p>
+          <div class="stats" aria-label="題庫特色">
+            <div class="stat"><strong>28</strong><span>精選選擇題</span></div>
+            <div class="stat"><strong>2</strong><span>章節可篩選</span></div>
+            <div class="stat"><strong>A–D</strong><span>即時顯示對錯</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="setting">
+            <span class="setting-label">選擇範圍</span>
+            <div class="segmented" role="group" aria-label="選擇章節">
+              <button class="segment selected" type="button" data-group="chapter" data-value="all" aria-pressed="true"><span>全部 28 題</span></button>
+              <button class="segment" type="button" data-group="chapter" data-value="CH1" aria-pressed="false"><span>CH1・12 題</span></button>
+              <button class="segment" type="button" data-group="chapter" data-value="CH9" aria-pressed="false"><span>CH9・16 題</span></button>
+            </div>
+          </div>
+          <div class="setting">
+            <span class="setting-label">出題順序</span>
+            <div class="segmented" role="group" aria-label="選擇出題順序">
+              <button class="segment selected" type="button" data-group="order" data-value="sequential" aria-pressed="true"><span>依題號順序</span></button>
+              <button class="segment" type="button" data-group="order" data-value="random" aria-pressed="false"><span>隨機出題</span></button>
+            </div>
+          </div>
+          <div class="primary-actions">
+            <button class="btn btn-primary" id="startButton" type="button"><span>開始刷題</span><span aria-hidden="true">→</span></button>
+            <span class="best-note" id="bestNote">尚未有作答紀錄</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="quizView" aria-labelledby="questionText">
+        <div class="quiz-top">
+          <div class="quiz-top-left">
+            <span class="chapter-tag" id="chapterTag">CH1</span>
+            <span class="question-count" id="questionCount">1 / 28</span>
+          </div>
+          <button class="text-button" id="exitButton" type="button"><span>返回首頁</span></button>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="作答進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p class="progress-caption" id="progressCaption">已完成 0 題</p>
+
+        <article class="question-card">
+          <p class="question-kicker">選擇一個答案</p>
+          <h2 class="question-text" id="questionText"></h2>
+          <div class="options" id="options" role="group" aria-label="答案選項"></div>
+          <div class="feedback" id="feedback" aria-live="polite">
+            <strong id="feedbackTitle"></strong>
+            <span id="feedbackText"></span>
+          </div>
+        </article>
+
+        <div class="quiz-actions">
+          <button class="btn btn-secondary" id="prevButton" type="button"><span aria-hidden="true">←</span><span>上一題</span></button>
+          <button class="btn btn-primary" id="nextButton" type="button" disabled><span>下一題</span><span aria-hidden="true">→</span></button>
+        </div>
+        <p class="keyboard-hint">鍵盤 A–D 或 1–4 作答・Enter 下一題</p>
+      </section>
+
+      <section class="view" id="resultView" aria-labelledby="resultTitle">
+        <div class="result-card">
+          <div class="score-ring" id="scoreRing">
+            <div class="score-value"><strong id="scorePercent">0%</strong><span id="scoreFraction">0 / 0 題</span></div>
+          </div>
+          <h2 id="resultTitle">本次成績</h2>
+          <p class="result-summary" id="resultSummary"></p>
+          <div class="result-actions">
+            <button class="btn btn-dark" id="wrongPracticeButton" type="button"><span>只刷錯題</span><span aria-hidden="true">→</span></button>
+            <button class="btn btn-primary" id="restartButton" type="button"><span>再刷一次</span></button>
+            <button class="btn btn-secondary" id="resultHomeButton" type="button"><span>返回首頁</span></button>
+          </div>
+        </div>
+        <div class="review-section">
+          <div class="review-heading"><h3>錯題複習</h3><span>對照你的答案與正確答案</span></div>
+          <div class="review-list" id="reviewList"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">題目與答案依你提供的 CH1+9.docx 製作・無需登入</footer>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "id": "ch1-1",
+    "chapter": "CH1",
+    "number": 1,
+    "question": "組織內不同管理階層有其所隸屬之相關職位，例如：執行副總(executive vice president)、營運長(chief operating officer)、執行長(chief executive officer)以及董事長(chairman of the board)等是屬於下列那一選項之管理階層的職位?",
+    "options": {
+      "A": "團隊領導者",
+      "B": "中階管理者",
+      "C": "基層管理者",
+      "D": "高階管理者"
+    },
+    "answer": "D"
+  },
+  {
+    "id": "ch1-2",
+    "chapter": "CH1",
+    "number": 2,
+    "question": "浪費組織資源於管理工作中被視為_____________。",
+    "options": {
+      "A": "有效率",
+      "B": "有效果",
+      "C": "無效率",
+      "D": "無效果"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "ch1-3",
+    "chapter": "CH1",
+    "number": 3,
+    "question": "撰寫組織策略計劃書是屬於下列那一項管理功能?",
+    "options": {
+      "A": "領導",
+      "B": "協調",
+      "C": "規劃",
+      "D": "組織"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "ch1-4",
+    "chapter": "CH1",
+    "number": 4,
+    "question": "明茲伯格（Mintzberg, 1973）提出管理者的十個角色，其中傳播者(disseminator)、代表人(figurehead)、談判者 (negotiator) 、聯絡者 (liaison) 以及發言人 (spokesperson) 等角色對組織中那個階層的管理者較為重要？",
+    "options": {
+      "A": "基層",
+      "B": "中階",
+      "C": "高階",
+      "D": "監督"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "ch1-5",
+    "chapter": "CH1",
+    "number": 5,
+    "question": "明茲伯格（Mintzberg）提出管理者於組織中扮演的角色和管理功能有關聯，下列選項那個角色和規劃功能有關？",
+    "options": {
+      "A": "代表人",
+      "B": "領導者",
+      "C": "聯絡人",
+      "D": "資源分配者"
+    },
+    "answer": "D"
+  },
+  {
+    "id": "ch1-6",
+    "chapter": "CH1",
+    "number": 6,
+    "question": "凱茲 （Katz）建議管理者應具備那三項管理能 ？",
+    "options": {
+      "A": "技術能力、人際能力和經驗能力",
+      "B": "人際能力、經驗能力和概念化能力",
+      "C": "技術能力、人際能力和控制能力",
+      "D": "技術能力、人際能力和概念化能力"
+    },
+    "answer": "D"
+  },
+  {
+    "id": "ch1-7",
+    "chapter": "CH1",
+    "number": 7,
+    "question": "管理者執行管理工作時注重的‘效果’(Effectiveness) 和下列那個選項同義？",
+    "options": {
+      "A": "成本最低",
+      "B": "控制資源",
+      "C": "達成目標",
+      "D": "有效率"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "ch1-8",
+    "chapter": "CH1",
+    "number": 8,
+    "question": "管理功能中，‘組織’(Organizing) 功能包括",
+    "options": {
+      "A": "定義組織目標",
+      "B": "雇用組織的成員",
+      "C": "激勵組織的成員",
+      "D": "決定組織中每位成員所負責的工作"
+    },
+    "answer": "D"
+  },
+  {
+    "id": "ch1-9",
+    "chapter": "CH1",
+    "number": 9,
+    "question": "明茲伯格（Mintzberg）提出管理者於組織中扮演的人際關係角色和那個管理功能有關？",
+    "options": {
+      "A": "組織",
+      "B": "規劃",
+      "C": "領導",
+      "D": "控制"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "ch1-10",
+    "chapter": "CH1",
+    "number": 10,
+    "question": "下列那個選項和管理者所具備的概念化能力最相關？",
+    "options": {
+      "A": "做決策",
+      "B": "和顧客溝通",
+      "C": "利用資訊來解決公司的問題",
+      "D": "產品知識"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "ch1-11",
+    "chapter": "CH1",
+    "number": 11,
+    "question": "________和做事的方法有關，而 ________和組織目標的達成有關。",
+    "options": {
+      "A": "效果；效率",
+      "B": "效率；效果",
+      "C": "效果；經驗",
+      "D": "效率；經驗"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "ch1-12",
+    "chapter": "CH1",
+    "number": 12,
+    "question": "下列有關管理者需具備之管理能力的敘述，那個選項是正確的？",
+    "options": {
+      "A": "技術能力對中階管理者最重要。",
+      "B": "概念化能力對基層管理者最重要。",
+      "C": "人際能力對各階層的管理者都很重要。",
+      "D": "當管理者晉升至組織較高的管理階層，其應具備之技術能力的重要性增加，而概念化能力的重要性減少。"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "ch9-1",
+    "chapter": "CH9",
+    "number": 1,
+    "question": "當一個組織評估其人力供給情形時，表示它正在對_____________進行分析。",
+    "options": {
+      "A": "組織文化",
+      "B": "內部環境",
+      "C": "外部環境",
+      "D": "組織架構"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "ch9-2",
+    "chapter": "CH9",
+    "number": 2,
+    "question": "組織用來發展、製造以及運送產品或服務顧客的財務、物質、人力和無形資產等稱為_____________。",
+    "options": {
+      "A": "組織的資源",
+      "B": "組織的能力",
+      "C": "組織的機會",
+      "D": "組織的核心能力"
+    },
+    "answer": "A"
+  },
+  {
+    "id": "ch9-3",
+    "chapter": "CH9",
+    "number": 3,
+    "question": "公司的成長策略有那三種主要的類型？",
+    "options": {
+      "A": "集中化、整合以及多角化策略（concentration, integration, and diversification）",
+      "B": "集中化、整合以及剝離策略（concentration, integration, and exfoliation）",
+      "C": "整合、多角化以及滲透策略（integration, diversification, and infiltration）",
+      "D": "集中化、整合以及滲透策略（concentration, integration, and infiltration）"
+    },
+    "answer": "A"
+  },
+  {
+    "id": "ch9-4",
+    "chapter": "CH9",
+    "number": 4,
+    "question": "當一個組織有很多事業單位，且各事業單位間彼此獨立且可自定其發展策略時，該單位即稱為______________。",
+    "options": {
+      "A": "營運單位",
+      "B": "策略事業單位",
+      "C": "競爭優勢",
+      "D": "法律次單位"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "ch9-5",
+    "chapter": "CH9",
+    "number": 5,
+    "question": "當公司進行成本領導策略時，須要____________。",
+    "options": {
+      "A": "積極地尋找出有效率的方法，盡可能降低成本或費用。",
+      "B": "提供獨特的產品 。",
+      "C": "在較小的市場區隔中，建立成本優勢。",
+      "D": "在大部分的營運據點採取相似的競爭方式。"
+    },
+    "answer": "A"
+  },
+  {
+    "id": "ch9-6",
+    "chapter": "CH9",
+    "number": 6,
+    "question": "下列那一個選項是組織成為創新「先進者」 (first mover) 的優勢?",
+    "options": {
+      "A": "可確定科技和市場的發展方向",
+      "B": "低的研發成本",
+      "C": "沒有財務和策略上的風險",
+      "D": "成本和學習利益"
+    },
+    "answer": "D"
+  },
+  {
+    "id": "ch9-7",
+    "chapter": "CH9",
+    "number": 7,
+    "question": "對組織進行內外部因素的綜合分析以擬定適當的策略稱為____________。",
+    "options": {
+      "A": "完整的研究",
+      "B": "組織行為和理論",
+      "C": "確定性分析",
+      "D": "SWOT 分析"
+    },
+    "answer": "D"
+  },
+  {
+    "id": "ch9-8",
+    "chapter": "CH9",
+    "number": 8,
+    "question": "組織可藉由跨足供應商事業，來獲得原物料定供應的控制權稱為_______________。",
+    "options": {
+      "A": "向後水平整合",
+      "B": "向前水平整合",
+      "C": "向後垂直整合",
+      "D": "向前垂直整合"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "ch9-9",
+    "chapter": "CH9",
+    "number": 9,
+    "question": "當組織合併非相關且不同產業的公司，稱為 ________策略。",
+    "options": {
+      "A": "非相關多角化",
+      "B": "水平整合",
+      "C": "垂直整合",
+      "D": "穩定"
+    },
+    "answer": "A"
+  },
+  {
+    "id": "ch9-10",
+    "chapter": "CH9",
+    "number": 10,
+    "question": "在較小的市場區隔中，建立成本優勢或差異化優勢稱為________。",
+    "options": {
+      "A": "差異化策略",
+      "B": "集中化策略",
+      "C": "整合策略",
+      "D": "成本領導策略"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "ch9-11",
+    "chapter": "CH9",
+    "number": 11,
+    "question": "能夠使組織創造出主要價值的技術和能力稱為________________ 。",
+    "options": {
+      "A": "優勢",
+      "B": "機會",
+      "C": "核心能力",
+      "D": "劣勢"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "ch9-12",
+    "chapter": "CH9",
+    "number": 12,
+    "question": "當組織進行________策略時，係指藉由增加主要業務有關的產品和服務來幫助其成長。",
+    "options": {
+      "A": "集中化",
+      "B": "水平整合",
+      "C": "垂直整合",
+      "D": "相關多角化"
+    },
+    "answer": "A"
+  },
+  {
+    "id": "ch9-13",
+    "chapter": "CH9",
+    "number": 13,
+    "question": "一個「進退維谷」 (“stuck in the middle”) 的組織是指其無法發展_____________。",
+    "options": {
+      "A": "成本或差異化的優勢",
+      "B": "有效的策略",
+      "C": "長期成功",
+      "D": "策略靈活性"
+    },
+    "answer": "A"
+  },
+  {
+    "id": "ch9-14",
+    "chapter": "CH9",
+    "number": 14,
+    "question": "在波士頓顧問群發展出的BCG矩陣中，預期市場成長率低，但市場占有率高的事業單位稱為_________。",
+    "options": {
+      "A": "金牛",
+      "B": "明星",
+      "C": "狗",
+      "D": "問題事業"
+    },
+    "answer": "A"
+  },
+  {
+    "id": "ch9-15",
+    "chapter": "CH9",
+    "number": 15,
+    "question": "在Porter的五力模式中，那一種力量受供應商的集中程度所影響。",
+    "options": {
+      "A": "替代品的威脅",
+      "B": "新進入者的威脅",
+      "C": "購買者的議價能力",
+      "D": "供應商的議價能力"
+    },
+    "answer": "D"
+  },
+  {
+    "id": "ch9-16",
+    "chapter": "CH9",
+    "number": 16,
+    "question": "在Porter的五力模式中，那一種力量受產業的成長率以及產品的差異化程度所影響。",
+    "options": {
+      "A": "替代品的威脅",
+      "B": "新進入者的威脅",
+      "C": "購買者的議價能力",
+      "D": "現存的競爭者"
+    },
+    "answer": "D"
+  }
+];
+    const LETTERS = ["A", "B", "C", "D"];
+    const views = {
+      home: document.getElementById("homeView"),
+      quiz: document.getElementById("quizView"),
+      result: document.getElementById("resultView")
+    };
+    const el = {
+      bestNote: document.getElementById("bestNote"),
+      chapterTag: document.getElementById("chapterTag"),
+      questionCount: document.getElementById("questionCount"),
+      progressTrack: document.getElementById("progressTrack"),
+      progressBar: document.getElementById("progressBar"),
+      progressCaption: document.getElementById("progressCaption"),
+      questionText: document.getElementById("questionText"),
+      options: document.getElementById("options"),
+      feedback: document.getElementById("feedback"),
+      feedbackTitle: document.getElementById("feedbackTitle"),
+      feedbackText: document.getElementById("feedbackText"),
+      prevButton: document.getElementById("prevButton"),
+      nextButton: document.getElementById("nextButton"),
+      scoreRing: document.getElementById("scoreRing"),
+      scorePercent: document.getElementById("scorePercent"),
+      scoreFraction: document.getElementById("scoreFraction"),
+      resultSummary: document.getElementById("resultSummary"),
+      wrongPracticeButton: document.getElementById("wrongPracticeButton"),
+      reviewList: document.getElementById("reviewList")
+    };
+    let state = { chapter: "all", order: "sequential", queue: [], index: 0, answers: {} };
+
+    function setView(name) {
+      Object.entries(views).forEach(([key, view]) => view.classList.toggle("active", key === name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function shuffle(items) {
+      const result = [...items];
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+      return result;
+    }
+
+    function currentQuestion() {
+      return QUESTIONS.find(q => q.id === state.queue[state.index]);
+    }
+
+    function startQuiz(queue) {
+      const selected = queue || QUESTIONS.filter(q => state.chapter === "all" || q.chapter === state.chapter).map(q => q.id);
+      state.queue = state.order === "random" ? shuffle(selected) : [...selected];
+      state.index = 0;
+      state.answers = {};
+      setView("quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = currentQuestion();
+      if (!q) return;
+      const selected = state.answers[q.id];
+      const answeredCount = Object.keys(state.answers).length;
+      const positionPercent = Math.round(((state.index + 1) / state.queue.length) * 100);
+      el.chapterTag.textContent = `${q.chapter}・第 ${q.number} 題`;
+      el.questionCount.textContent = `${state.index + 1} / ${state.queue.length}`;
+      el.progressBar.style.width = `${positionPercent}%`;
+      el.progressTrack.setAttribute("aria-valuenow", String(positionPercent));
+      el.progressCaption.textContent = `已完成 ${answeredCount} / ${state.queue.length} 題`;
+      el.questionText.textContent = q.question;
+      el.options.replaceChildren();
+
+      LETTERS.forEach(letter => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+        button.dataset.answer = letter;
+        button.setAttribute("aria-label", `${letter}：${q.options[letter]}`);
+        const letterSpan = document.createElement("span");
+        letterSpan.className = "option-letter";
+        letterSpan.textContent = letter;
+        const textSpan = document.createElement("span");
+        textSpan.className = "option-text";
+        textSpan.textContent = q.options[letter];
+        const markSpan = document.createElement("span");
+        markSpan.className = "option-mark";
+        markSpan.setAttribute("aria-hidden", "true");
+        button.append(letterSpan, textSpan, markSpan);
+
+        if (selected) {
+          button.disabled = true;
+          if (letter === q.answer) {
+            button.classList.add("is-correct");
+            markSpan.textContent = "✓";
+          }
+          if (letter === selected && selected !== q.answer) {
+            button.classList.add("is-wrong");
+            markSpan.textContent = "×";
+          }
+        } else {
+          button.addEventListener("click", () => answerQuestion(letter));
+        }
+        el.options.appendChild(button);
+      });
+
+      el.feedback.className = "feedback";
+      if (selected) {
+        const correct = selected === q.answer;
+        el.feedback.classList.add("show", correct ? "success" : "error");
+        el.feedbackTitle.textContent = correct ? "答對了！" : "這題答錯了";
+        el.feedbackText.textContent = correct ? `正確答案是 ${q.answer}。` : `正確答案：${q.answer}）${q.options[q.answer]}`;
+      }
+      el.prevButton.disabled = state.index === 0;
+      el.nextButton.disabled = !selected;
+      el.nextButton.querySelector("span").textContent = state.index === state.queue.length - 1 ? "查看成績" : "下一題";
+    }
+
+    function answerQuestion(letter) {
+      const q = currentQuestion();
+      if (!q || state.answers[q.id]) return;
+      state.answers[q.id] = letter;
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      const q = currentQuestion();
+      if (!q || !state.answers[q.id]) return;
+      if (state.index === state.queue.length - 1) {
+        showResult();
+      } else {
+        state.index += 1;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function previousQuestion() {
+      if (state.index === 0) return;
+      state.index -= 1;
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showResult() {
+      const total = state.queue.length;
+      const wrongQuestions = state.queue.map(id => QUESTIONS.find(q => q.id === id)).filter(q => state.answers[q.id] !== q.answer);
+      const correct = total - wrongQuestions.length;
+      const percent = Math.round((correct / total) * 100);
+      el.scoreRing.style.setProperty("--score", `${percent * 3.6}deg`);
+      el.scorePercent.textContent = `${percent}%`;
+      el.scoreFraction.textContent = `${correct} / ${total} 題答對`;
+      el.resultSummary.textContent = wrongQuestions.length === 0 ? "全部答對，這一輪表現很好。" : `本次錯 ${wrongQuestions.length} 題，下方已替你整理好。`;
+      el.wrongPracticeButton.disabled = wrongQuestions.length === 0;
+      el.wrongPracticeButton.querySelector("span").textContent = wrongQuestions.length === 0 ? "本次沒有錯題" : `只刷錯題 ${wrongQuestions.length} 題`;
+      el.wrongPracticeButton.dataset.queue = JSON.stringify(wrongQuestions.map(q => q.id));
+      renderReview(wrongQuestions);
+      saveBest(percent);
+      setView("result");
+    }
+
+    function renderReview(wrongQuestions) {
+      el.reviewList.replaceChildren();
+      if (!wrongQuestions.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-review";
+        empty.textContent = "沒有錯題，可以直接換個章節或隨機再刷一輪。";
+        el.reviewList.appendChild(empty);
+        return;
+      }
+      wrongQuestions.forEach(q => {
+        const item = document.createElement("article");
+        item.className = "review-item";
+        const meta = document.createElement("div");
+        meta.className = "review-meta";
+        meta.textContent = `${q.chapter}・第 ${q.number} 題`;
+        const question = document.createElement("p");
+        question.className = "review-question";
+        question.textContent = q.question;
+        const yours = document.createElement("p");
+        yours.className = "review-answer wrong";
+        yours.textContent = `你的答案：${state.answers[q.id]}）${q.options[state.answers[q.id]]}`;
+        const correct = document.createElement("p");
+        correct.className = "review-answer correct";
+        correct.textContent = `正確答案：${q.answer}）${q.options[q.answer]}`;
+        item.append(meta, question, yours, correct);
+        el.reviewList.appendChild(item);
+      });
+    }
+
+    function saveBest(percent) {
+      try {
+        const previous = Number(localStorage.getItem("managementQuizBestV1") || 0);
+        localStorage.setItem("managementQuizBestV1", String(Math.max(previous, percent)));
+      } catch (error) {}
+      updateBestNote();
+    }
+
+    function updateBestNote() {
+      try {
+        const best = Number(localStorage.getItem("managementQuizBestV1") || 0);
+        el.bestNote.textContent = best ? `這台裝置最佳成績：${best}%` : "尚未有作答紀錄";
+      } catch (error) {
+        el.bestNote.textContent = "作答紀錄僅保留於本次頁面";
+      }
+    }
+
+    document.querySelectorAll(".segment").forEach(button => {
+      button.addEventListener("click", () => {
+        const group = button.dataset.group;
+        state[group] = button.dataset.value;
+        document.querySelectorAll(`.segment[data-group="${group}"]`).forEach(peer => {
+          const selected = peer === button;
+          peer.classList.toggle("selected", selected);
+          peer.setAttribute("aria-pressed", String(selected));
+        });
+      });
+    });
+    document.getElementById("startButton").addEventListener("click", () => startQuiz());
+    document.getElementById("restartButton").addEventListener("click", () => startQuiz());
+    document.getElementById("nextButton").addEventListener("click", nextQuestion);
+    document.getElementById("prevButton").addEventListener("click", previousQuestion);
+    document.getElementById("exitButton").addEventListener("click", () => setView("home"));
+    document.getElementById("resultHomeButton").addEventListener("click", () => setView("home"));
+    document.getElementById("brandButton").addEventListener("click", () => setView("home"));
+    el.wrongPracticeButton.addEventListener("click", () => {
+      const queue = JSON.parse(el.wrongPracticeButton.dataset.queue || "[]");
+      if (queue.length) startQuiz(queue);
+    });
+    document.addEventListener("keydown", event => {
+      if (!views.quiz.classList.contains("active")) return;
+      const key = event.key.toUpperCase();
+      const letter = ["1", "2", "3", "4"].includes(key) ? LETTERS[Number(key) - 1] : key;
+      if (LETTERS.includes(letter)) answerQuestion(letter);
+      if (event.key === "Enter") nextQuestion();
+      if (event.key === "ArrowLeft") previousQuestion();
+    });
+    updateBestNote();
+  </script>
+</body>
+</html>
